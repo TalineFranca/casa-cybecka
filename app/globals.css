@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-petroleo: #0e8a98;
+  --color-petroleo: #0b919d;
   --color-petroleo-escuro: #0a5c66;
   --color-abismo: #073f46;
-  --color-sol: #f4b23e;
+  --color-sol: #f8c45f;
   --color-sol-claro: #fbe3b0;
   --color-folha: #3e6b2f;
   --color-folha-clara: #dfe8d3;
@@ -13,8 +13,8 @@
   --color-tinta: #13302e;
   --color-argila: #9a3b1f;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-open-sans), system-ui, sans-serif;
 }
 
 @layer base {
@@ -42,7 +42,6 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-variation-settings: "SOFT" 60;
     text-wrap: balance;
     letter-spacing: -0.01em;
   }
@@ -53,7 +52,6 @@
 
   em.destaque {
     font-style: italic;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
   }
 
   :focus-visible {
@@ -87,26 +85,6 @@
     opacity: var(--textura-opacidade, 0.06);
   }
 
-  .forma-a {
-    border-radius: 62% 38% 46% 54% / 48% 40% 60% 52%;
-  }
-
-  .forma-b {
-    border-radius: 40% 60% 58% 42% / 55% 45% 55% 45%;
-  }
-
-  .forma-c {
-    border-radius: 2.5rem 0.75rem 3rem 1rem;
-  }
-
-  .forma-d {
-    border-radius: 0.75rem 3rem 1rem 2.5rem;
-  }
-
-  .forma-arco {
-    border-radius: 999px 999px 1.25rem 1.25rem;
-  }
-
   .ticket-topo {
     -webkit-mask:
       radial-gradient(circle 14px at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
@@ -126,101 +104,17 @@
   }
 }
 
-.agua-variando {
-  background: linear-gradient(
-    90deg,
-    #1fa6b0,
-    #0e8a98 22%,
-    #3d8f74 46%,
-    #6b9a5a 62%,
-    #0a5c66 82%,
-    #14a3b8
-  );
-  background-size: 220% 100%;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .js [data-revelar] {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(14px);
     transition:
-      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--atraso, 0ms);
-  }
-
-  .js [data-revelar="esquerda"] {
-    transform: translateX(-28px);
-  }
-
-  .js [data-revelar="direita"] {
-    transform: translateX(28px);
-  }
-
-  .js [data-revelar="zoom"] {
-    transform: scale(0.94);
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
   }
 
   .js [data-revelar].visivel {
     opacity: 1;
     transform: none;
-  }
-
-  .selo-girando {
-    animation: girar 28s linear infinite;
-  }
-
-  .agua-variando {
-    animation: mare 9s ease-in-out infinite alternate;
-  }
-
-  .flutuar {
-    animation: flutuar 6s ease-in-out infinite;
-  }
-
-  .onda-deslizando {
-    animation: deslizar 14s linear infinite;
-  }
-
-  .pulso-whatsapp::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 999px;
-    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
-    animation: pulso 2.8s ease-out infinite;
-  }
-}
-
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes mare {
-  to {
-    background-position: 100% 0;
-  }
-}
-
-@keyframes flutuar {
-  50% {
-    transform: translateY(-8px) rotate(-2deg);
-  }
-}
-
-@keyframes deslizar {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes pulso {
-  70% {
-    box-shadow: 0 0 0 16px rgb(37 211 102 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
   }
 }

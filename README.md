@@ -39,7 +39,11 @@ Coloque as fotos em `public/fotos/` com estes nomes. Enquanto uma foto não exis
 | `drink-1.jpg`        | Gastrobar: drink                     |
 | `drink-2.jpg`        | Gastrobar: drink                     |
 
-A existência das fotos é verificada no build: depois de adicionar ou trocar fotos, rode o build de novo (no `npm run dev` basta recarregar a página). A `hero.jpg` também vira a imagem de compartilhamento no WhatsApp.
+A existência das fotos é verificada no build: depois de adicionar ou trocar fotos, rode o build de novo (no `npm run dev` basta recarregar a página).
+
+## Logo
+
+A logo fica em `public/logo.jpg` e aparece no topo e no rodapé. O favicon e a imagem de compartilhamento (WhatsApp, redes sociais) são gerados a partir dela no build. O azul principal do site (`#0B919D`) é a cor do fundo da logo.
 
 ## Deploy
 

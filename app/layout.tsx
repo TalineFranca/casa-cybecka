@@ -1,18 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const montserrat = Montserrat({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
-const manrope = Manrope({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-open-sans",
   display: "swap",
 });
 
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A5C66",
+  themeColor: "#0B919D",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${fraunces.variable} ${manrope.variable}`}
+      className={`${montserrat.variable} ${openSans.variable}`}
       suppressHydrationWarning
     >
       <head>
