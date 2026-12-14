@@ -17,7 +17,7 @@ export function Hero() {
         rotulo="vista da lagoa azul"
         preload
         tom="escuro"
-        rotuloNoTopo
+        marcaDagua
         className="absolute! inset-0 -z-20"
       />
       <div

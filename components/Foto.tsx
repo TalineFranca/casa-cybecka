@@ -12,7 +12,7 @@ type FotoProps = {
   sizes?: string;
   preload?: boolean;
   tom?: Tom;
-  rotuloNoTopo?: boolean;
+  marcaDagua?: boolean;
 };
 
 const tons: Record<Tom, string> = {
@@ -38,7 +38,7 @@ export function Foto({
   sizes = "100vw",
   preload = false,
   tom = "petroleo",
-  rotuloNoTopo = false,
+  marcaDagua = false,
 }: FotoProps) {
   const existe = fotoExiste(arquivo);
 
@@ -58,18 +58,23 @@ export function Foto({
           role="img"
           aria-label={alt}
           className={`textura-folhas absolute inset-0 flex p-4 ${
-            rotuloNoTopo ? "items-start justify-start px-5 pt-24 sm:px-8 sm:pt-28" : "items-center justify-center"
+            marcaDagua ? "items-start justify-center pt-32 sm:pt-36" : "items-center justify-center"
           } ${tons[tom]}`}
           style={{ "--textura-opacidade": 0.1 } as React.CSSProperties}
         >
-          <span
-            className={`relative flex max-w-[15rem] flex-col gap-1 ${
-              rotuloNoTopo ? "items-start text-left" : "items-center text-center"
-            }`}
-          >
-            <span className="text-[0.95rem] leading-snug font-semibold">Foto exemplo</span>
-            <span className="text-sm leading-snug opacity-80 first-letter:uppercase">{rotulo}</span>
-          </span>
+          {marcaDagua ? (
+            <span className="relative mx-auto flex w-full max-w-6xl flex-col gap-2 px-1 opacity-[0.09] sm:px-4 lg:items-end lg:text-right">
+              <span className="text-lg font-semibold first-letter:uppercase sm:text-2xl">{rotulo}</span>
+              <span className="font-display text-[clamp(4rem,19vw,10rem)] leading-[0.9] font-bold">
+                Foto exemplo
+              </span>
+            </span>
+          ) : (
+            <span className="relative flex max-w-[15rem] flex-col items-center gap-1 text-center">
+              <span className="text-[0.95rem] leading-snug font-semibold">Foto exemplo</span>
+              <span className="text-sm leading-snug opacity-80 first-letter:uppercase">{rotulo}</span>
+            </span>
+          )}
         </div>
       )}
     </div>
